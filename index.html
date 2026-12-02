@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Program hokejových zápasů, koncertů a dalších akcí v aréně Pardubice. Vstupenky a parkování online.">
+    <title>Program akcí | Aréna Pardubice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path fill="#C8102E" d="M16 2 3 8v8c0 7.2 5.6 12.8 13 14 7.4-1.2 13-6.8 13-14V8z"/>
+                <path fill="#FFFFFF" d="M10 11h7a5 5 0 0 1 0 10h-3v4h-4zm4 3v4h3a2 2 0 0 0 0-4z"/>
+            </svg>
+            Aréna <span>Pardubice</span>
+        </a>
+
+        <input class="menu-toggle" type="checkbox" id="menu-toggle">
+        <label class="menu-button" for="menu-toggle">
+            <svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M16 132h416c8.8 0 16-7.2 16-16V76c0-8.8-7.2-16-16-16H16C7.2 60 0 67.2 0 76v40c0 8.8 7.2 16 16 16zm0 160h416c8.8 0 16-7.2 16-16v-40c0-8.8-7.2-16-16-16H16c-8.8 0-16 7.2-16 16v40c0 8.8 7.2 16 16 16zm0 160h416c8.8 0 16-7.2 16-16v-40c0-8.8-7.2-16-16-16H16c-8.8 0-16 7.2-16 16v40c0 8.8 7.2 16 16 16z"/></svg>
+            <span class="visually-hidden">Menu</span>
+        </label>
+
+        <nav class="main-nav" aria-label="Hlavní navigace">
+            <ul>
+                <li><a href="index.html" aria-current="page">Program</a></li>
+                <li><a href="udalost.html">Hokej</a></li>
+                <li><a href="nakup.html">Vstupenky</a></li>
+                <li><a href="ucet.html">Můj účet</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+            <p class="hero__label">Sezóna 2026/2027</p>
+            <h1 id="hero-title">Zažij to<br>naživo</h1>
+            <p>Hokej, koncerty, muzikály i plesy pod jednou střechou. Vyber si akci, sedadlo a parkování a vstupenku máš do pár minut v mobilu.</p>
+            <div class="hero__actions">
+                <a class="btn" href="#program">Program akcí</a>
+                <a class="btn btn--outline" href="nakup.html">Koupit vstupenky</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="program" aria-labelledby="program-title">
+        <div class="container">
+            <h2 id="program-title">Program akcí</h2>
+            <p class="section__lead">Nadcházející schválené akce v aréně. Vstupenky prodáváme jen online.</p>
+
+            <nav aria-label="Filtr podle typu akce">
+                <ul class="filter">
+                    <li><a href="#program" aria-current="true">Vše</a></li>
+                    <li><a href="#program">Hokej</a></li>
+                    <li><a href="#program">Koncerty</a></li>
+                    <li><a href="#program">Muzikály</a></li>
+                    <li><a href="#program">Lední revue</a></li>
+                    <li><a href="#program">Plesy a veletrhy</a></li>
+                </ul>
+            </nav>
+
+            <ul class="event-list">
+                <li>
+                    <article class="event-card event-card--hokej">
+                        <p class="event-card__date"><span class="event-card__day">12</span> <span class="event-card__month">prosinec</span></p>
+                        <div class="event-card__body">
+                            <p><span class="tag tag--red">Hokej</span></p>
+                            <h3>HC Dynamo Pardubice – HC Sparta Praha</h3>
+                            <p class="event-card__meta"><time datetime="2026-12-12T17:00">sobota 17:00</time> · Tipsport extraliga</p>
+                            <div class="event-card__footer">
+                                <p class="price">od 490 Kč</p>
+                                <a class="btn" href="udalost.html">Detail</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="event-card">
+                        <p class="event-card__date"><span class="event-card__day">14</span> <span class="event-card__month">prosinec</span></p>
+                        <div class="event-card__body">
+                            <p><span class="tag">Lední revue</span></p>
+                            <h3>Lední revue: Zimní pohádka</h3>
+                            <p class="event-card__meta"><time datetime="2026-12-14T16:00">pondělí 16:00</time> · rodinné představení</p>
+                            <div class="event-card__footer">
+                                <p class="price">od 690 Kč</p>
+                                <a class="btn" href="udalost.html">Detail</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="event-card event-card--hokej">
+                        <p class="event-card__date"><span class="event-card__day">19</span> <span class="event-card__month">prosinec</span></p>
+                        <div class="event-card__body">
+                            <p><span class="tag tag--red">Hokej</span></p>
+                            <h3>HC Dynamo Pardubice – HC Kometa Brno</h3>
+                            <p class="event-card__meta"><time datetime="2026-12-19T17:00">sobota 17:00</time> · Tipsport extraliga</p>
+                            <div class="event-card__footer">
+                                <p class="price">od 490 Kč</p>
+                                <a class="btn" href="udalost.html">Detail</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="event-card">
+                        <p class="event-card__date"><span class="event-card__day">22</span> <span class="event-card__month">prosinec</span></p>
+                        <div class="event-card__body">
+                            <p><span class="tag">Koncert</span></p>
+                            <h3>Vánoční koncert pod ledem</h3>
+                            <p class="event-card__meta"><time datetime="2026-12-22T19:30">úterý 19:30</time> · koncert</p>
+                            <div class="event-card__footer">
+                                <p class="price">od 990 Kč</p>
+                                <a class="btn" href="udalost.html">Detail</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="event-card">
+                        <p class="event-card__date"><span class="event-card__day">9</span> <span class="event-card__month">leden</span></p>
+                        <div class="event-card__body">
+                            <p><span class="tag">Muzikál</span></p>
+                            <h3>Bídníci</h3>
+                            <p class="event-card__meta"><time datetime="2027-01-09T19:00">sobota 19:00</time> · muzikál</p>
+                            <div class="event-card__footer">
+                                <p class="price">od 1 290 Kč</p>
+                                <a class="btn" href="udalost.html">Detail</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="event-card event-card--hokej">
+                        <p class="event-card__date"><span class="event-card__day">12</span> <span class="event-card__month">leden</span></p>
+                        <div class="event-card__body">
+                            <p><span class="tag tag--red">Hokej</span></p>
+                            <h3>HC Dynamo Pardubice – Bílí Tygři Liberec</h3>
+                            <p class="event-card__meta"><time datetime="2027-01-12T18:00">úterý 18:00</time> · Tipsport extraliga</p>
+                            <div class="event-card__footer">
+                                <p class="price">od 490 Kč</p>
+                                <a class="btn" href="udalost.html">Detail</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="event-card">
+                        <p class="event-card__date"><span class="event-card__day">23</span> <span class="event-card__month">leden</span></p>
+                        <div class="event-card__body">
+                            <p><span class="tag">Ples</span></p>
+                            <h3>Reprezentační ples města Pardubic</h3>
+                            <p class="event-card__meta"><time datetime="2027-01-23T20:00">sobota 20:00</time> · společenská akce</p>
+                            <div class="event-card__footer">
+                                <p class="price">od 890 Kč</p>
+                                <a class="btn" href="udalost.html">Detail</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="event-card">
+                        <p class="event-card__date"><span class="event-card__day">6</span> <span class="event-card__month">únor</span></p>
+                        <div class="event-card__body">
+                            <p><span class="tag">Veletrh</span></p>
+                            <h3>Veletrh bydlení a stavby</h3>
+                            <p class="event-card__meta"><time datetime="2027-02-06T09:00">sobota 9:00</time> · veletrh</p>
+                            <div class="event-card__footer">
+                                <p class="price">od 150 Kč</p>
+                                <a class="btn" href="udalost.html">Detail</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section section--white" aria-labelledby="sluzby-title">
+        <div class="container">
+            <h2 id="sluzby-title">Návštěva bez starostí</h2>
+            <ul class="features">
+                <li class="feature">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a3 3 0 0 0 0 6v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a3 3 0 0 0 0-6zm10 1v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2z"/></svg>
+                    <h3>Vstupenky online</h3>
+                    <p>Vyber si konkrétní sektor a sedadlo. Vstupenku s unikátním kódem ukážeš u vchodu pořadateli.</p>
+                </li>
+                <li class="feature">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h8a6 6 0 0 1 0 12H9v6H5zm4 4v4h4a2 2 0 0 0 0-4z"/></svg>
+                    <h3>Parkování u haly</h3>
+                    <p>K objednávce si rovnou rezervuj parkovací místo v zóně, která ti vyhovuje, i pro elektromobil.</p>
+                </li>
+                <li class="feature">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1 5v6l5 3 1-1.7-4-2.3V7z"/></svg>
+                    <h3>Přehled objednávek</h3>
+                    <p>V účtu vidíš stav každé objednávky, platby i vrácení peněz, když se akce zruší.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section" id="o-arene" aria-labelledby="arena-title">
+        <div class="container">
+            <h2 id="arena-title">O aréně</h2>
+            <p>Multifunkční aréna v centru Pardubic je domovem HC Dynamo Pardubice. Kromě hokeje hostí koncerty, muzikály, lední revue, plesy i veletrhy. Hlediště je rozdělené do sektorů a o každou akci se stará jedno z našich oddělení.</p>
+            <dl class="stats">
+                <div><dt>Míst k sezení</dt><dd>10 194</dd></div>
+                <div><dt>Sektorů</dt><dd>9</dd></div>
+                <div><dt>Akcí ročně</dt><dd>120+</dd></div>
+                <div><dt>Parkovacích míst</dt><dd>450</dd></div>
+            </dl>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <section>
+                <h2>Aréna Pardubice</h2>
+                <address>
+                    Sukova třída 1735<br>
+                    530 02 Pardubice<br>
+                    <a href="mailto:info@arena-pardubice.cz">info@arena-pardubice.cz</a><br>
+                    <a href="tel:+420466000000">+420 466 000 000</a>
+                </address>
+            </section>
+            <nav aria-label="Odkazy v patičce">
+                <h2>Návštěva</h2>
+                <ul>
+                    <li><a href="index.html#program">Program akcí</a></li>
+                    <li><a href="nakup.html">Nákup vstupenek</a></li>
+                    <li><a href="nakup.html#parkovani">Parkování</a></li>
+                    <li><a href="ucet.html">Moje objednávky</a></li>
+                </ul>
+            </nav>
+            <section>
+                <h2>Informace</h2>
+                <ul>
+                    <li><a href="index.html#o-arene">O aréně</a></li>
+                    <li><a href="#">Obchodní podmínky</a></li>
+                    <li><a href="#">Ochrana osobních údajů</a></li>
+                </ul>
+            </section>
+        </div>
+        <p class="copyright">© 2026 Aréna Pardubice · semestrální práce KIT/BWWW · Jakub Pražan</p>
+    </div>
+</footer>
+</body>
+</html>

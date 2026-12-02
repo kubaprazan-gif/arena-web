@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Přehled objednávek, vstupenek a plateb zákazníka arény Pardubice.">
+    <title>Můj účet | Aréna Pardubice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path fill="#C8102E" d="M16 2 3 8v8c0 7.2 5.6 12.8 13 14 7.4-1.2 13-6.8 13-14V8z"/>
+                <path fill="#FFFFFF" d="M10 11h7a5 5 0 0 1 0 10h-3v4h-4zm4 3v4h3a2 2 0 0 0 0-4z"/>
+            </svg>
+            Aréna <span>Pardubice</span>
+        </a>
+
+        <input class="menu-toggle" type="checkbox" id="menu-toggle">
+        <label class="menu-button" for="menu-toggle">
+            <svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M16 132h416c8.8 0 16-7.2 16-16V76c0-8.8-7.2-16-16-16H16C7.2 60 0 67.2 0 76v40c0 8.8 7.2 16 16 16zm0 160h416c8.8 0 16-7.2 16-16v-40c0-8.8-7.2-16-16-16H16c-8.8 0-16 7.2-16 16v40c0 8.8 7.2 16 16 16zm0 160h416c8.8 0 16-7.2 16-16v-40c0-8.8-7.2-16-16-16H16c-8.8 0-16 7.2-16 16v40c0 8.8 7.2 16 16 16z"/></svg>
+            <span class="visually-hidden">Menu</span>
+        </label>
+
+        <nav class="main-nav" aria-label="Hlavní navigace">
+            <ul>
+                <li><a href="index.html">Program</a></li>
+                <li><a href="udalost.html">Hokej</a></li>
+                <li><a href="nakup.html">Vstupenky</a></li>
+                <li><a href="ucet.html" aria-current="page">Můj účet</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="page-header" aria-labelledby="ucet-title">
+        <div class="container">
+            <h1 id="ucet-title">Můj účet</h1>
+            <p>Objednávky, vstupenky, parkování a platby na jednom místě.</p>
+        </div>
+    </section>
+
+    <div class="section">
+        <div class="container layout layout--account">
+            <aside>
+                <div class="panel">
+                    <div class="profile">
+                        <span class="avatar" aria-hidden="true">JN</span>
+                        <p><strong>Jan Novák</strong>jan.novak@email.cz</p>
+                    </div>
+                    <nav class="account-nav" aria-label="Sekce účtu">
+                        <ul>
+                            <li><a href="#objednavky" aria-current="true">Objednávky</a></li>
+                            <li><a href="#detail">Vstupenky</a></li>
+                            <li><a href="#platby">Platby</a></li>
+                            <li><a href="#">Osobní údaje</a></li>
+                            <li><a href="index.html">Odhlásit se</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <div>
+                <section class="panel" id="objednavky" aria-labelledby="objednavky-title">
+                    <h2 id="objednavky-title">Moje objednávky</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <caption>Přehled všech objednávek a jejich aktuální stav</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Číslo</th>
+                                    <th scope="col">Datum</th>
+                                    <th scope="col">Akce</th>
+                                    <th scope="col" class="num">Cena</th>
+                                    <th scope="col">Stav</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row"><a href="#detail">1024</a></th>
+                                    <td><time datetime="2026-12-01">1. 12. 2026</time></td>
+                                    <td>Pardubice – Sparta</td>
+                                    <td class="num">1 130 Kč</td>
+                                    <td><span class="tag tag--ok">Zaplacena</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">1019</th>
+                                    <td><time datetime="2026-11-20">20. 11. 2026</time></td>
+                                    <td>Bídníci</td>
+                                    <td class="num">2 580 Kč</td>
+                                    <td><span class="tag tag--ok">Vstupenky odeslány</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">1011</th>
+                                    <td><time datetime="2026-11-08">8. 11. 2026</time></td>
+                                    <td>Vánoční koncert pod ledem</td>
+                                    <td class="num">990 Kč</td>
+                                    <td><span class="tag tag--bad">Vráceno</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">1002</th>
+                                    <td><time datetime="2026-10-15">15. 10. 2026</time></td>
+                                    <td>Pardubice – Kometa Brno</td>
+                                    <td class="num">490 Kč</td>
+                                    <td><span class="tag">Dokončena</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">0997</th>
+                                    <td><time datetime="2026-10-02">2. 10. 2026</time></td>
+                                    <td>Lední revue: Zimní pohádka</td>
+                                    <td class="num">1 380 Kč</td>
+                                    <td><span class="tag tag--warn">Čeká na platbu</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel" id="detail" aria-labelledby="detail-title">
+                    <h2 id="detail-title">Objednávka 1024</h2>
+                    <div class="layout">
+                        <div>
+                            <h3>Vstupenky</h3>
+                            <ul class="ticket-list">
+                                <li class="ticket">
+                                    <strong>Pardubice – Sparta</strong>
+                                    <p>Sektor A1 · řada 5 · sedadlo 12</p>
+                                    <p>Kód: <code>PCE-7K4Q-1024</code></p>
+                                </li>
+                                <li class="ticket">
+                                    <strong>Pardubice – Sparta</strong>
+                                    <p>Sektor A1 · řada 5 · sedadlo 13</p>
+                                    <p>Kód: <code>PCE-9M2X-1024</code></p>
+                                </li>
+                            </ul>
+
+                            <h3 class="spaced">Parkování</h3>
+                            <p>Místo č. 7, zóna A · <time datetime="2026-12-12T15:30">12. 12. 15:30</time> – <time datetime="2026-12-12T20:30">20:30</time> · 150 Kč</p>
+                        </div>
+                        <div>
+                            <h3>Historie stavu</h3>
+                            <ol class="timeline">
+                                <li>Vytvořena<time datetime="2026-12-01T21:14">1. 12. 2026, 21:14</time></li>
+                                <li>Čeká na platbu<time datetime="2026-12-01T21:15">1. 12. 2026, 21:15</time></li>
+                                <li class="is-current">Zaplacena<time datetime="2026-12-01T21:17">1. 12. 2026, 21:17</time></li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel" id="platby" aria-labelledby="platby-title">
+                    <h2 id="platby-title">Platby</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <caption>Záporná částka znamená vrácení peněz</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Datum</th>
+                                    <th scope="col">Objednávka</th>
+                                    <th scope="col">Způsob</th>
+                                    <th scope="col">Výsledek</th>
+                                    <th scope="col" class="num">Částka</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><time datetime="2026-12-01">1. 12. 2026</time></td><td>1024</td><td>Platební karta</td><td><span class="tag tag--ok">Úspěšná</span></td><td class="num">1 130 Kč</td></tr>
+                                <tr><td><time datetime="2026-11-25">25. 11. 2026</time></td><td>1011</td><td>Platební karta</td><td><span class="tag tag--ok">Úspěšná</span></td><td class="num negative">−990 Kč</td></tr>
+                                <tr><td><time datetime="2026-11-20">20. 11. 2026</time></td><td>1019</td><td>Apple Pay</td><td><span class="tag tag--ok">Úspěšná</span></td><td class="num">2 580 Kč</td></tr>
+                                <tr><td><time datetime="2026-11-08">8. 11. 2026</time></td><td>1011</td><td>Platební karta</td><td><span class="tag tag--ok">Úspěšná</span></td><td class="num">990 Kč</td></tr>
+                                <tr><td><time datetime="2026-10-02">2. 10. 2026</time></td><td>0997</td><td>Platební karta</td><td><span class="tag tag--bad">Zamítnutá</span></td><td class="num">1 380 Kč</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <section>
+                <h2>Aréna Pardubice</h2>
+                <address>
+                    Sukova třída 1735<br>
+                    530 02 Pardubice<br>
+                    <a href="mailto:info@arena-pardubice.cz">info@arena-pardubice.cz</a><br>
+                    <a href="tel:+420466000000">+420 466 000 000</a>
+                </address>
+            </section>
+            <nav aria-label="Odkazy v patičce">
+                <h2>Návštěva</h2>
+                <ul>
+                    <li><a href="index.html#program">Program akcí</a></li>
+                    <li><a href="nakup.html">Nákup vstupenek</a></li>
+                    <li><a href="nakup.html#parkovani">Parkování</a></li>
+                    <li><a href="ucet.html">Moje objednávky</a></li>
+                </ul>
+            </nav>
+            <section>
+                <h2>Informace</h2>
+                <ul>
+                    <li><a href="index.html#o-arene">O aréně</a></li>
+                    <li><a href="#">Obchodní podmínky</a></li>
+                    <li><a href="#">Ochrana osobních údajů</a></li>
+                </ul>
+            </section>
+        </div>
+        <p class="copyright">© 2026 Aréna Pardubice · semestrální práce KIT/BWWW · Jakub Pražan</p>
+    </div>
+</footer>
+</body>
+</html>

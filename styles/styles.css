@@ -1,0 +1,1208 @@
+/* =========================================================
+   Aréna Pardubice – společné styly pro všechny stránky
+   Mobile-first: základ je pro mobil, breakpointy rozšiřují:
+     600px  – tablet
+     900px  – notebook
+     1200px – velký monitor
+   ========================================================= */
+
+:root {
+    --font-text: "Roboto", sans-serif;
+    --font-heading: "Oswald", "Roboto", sans-serif;
+
+    /* paleta: tmavá modrá hala, červená Dynama, světlý led */
+    --color-dark: #0E1A2B;
+    --color-dark-2: #18283F;
+    --color-red: #C8102E;
+    --color-red-dark: #9E0C24;
+    --color-ice: #EEF2F6;
+    --color-white: #FFFFFF;
+    --color-text: #1F2733;
+    --color-muted: #5B6573;
+    --color-line: #D5DCE4;
+
+    --color-ok: #1E7F4F;
+    --color-warn: #B26A00;
+    --color-bad: #B3261E;
+
+    --radius: 0.5rem;
+    --shadow: 0 0.25rem 1rem rgba(14, 26, 43, 0.12);
+    --header-height: 4rem;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: var(--font-text);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-ice);
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--color-dark);
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin: 0 0 1.5rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+    margin: 0 0 0.5rem;
+}
+
+a {
+    color: var(--color-red);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.section {
+    padding: 3rem 0;
+}
+
+.section--white {
+    background-color: var(--color-white);
+}
+
+.section__lead {
+    margin-top: -1rem;
+    margin-bottom: 2rem;
+    color: var(--color-muted);
+}
+
+/* ---------- tlačítka ---------- */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--color-red);
+    border-radius: var(--radius);
+    background-color: var(--color-red);
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.btn:hover,
+.btn:focus {
+    background-color: var(--color-red-dark);
+    border-color: var(--color-red-dark);
+}
+
+.btn--outline {
+    background-color: transparent;
+    color: var(--color-white);
+    border-color: var(--color-white);
+}
+
+.btn--outline:hover,
+.btn--outline:focus {
+    background-color: var(--color-white);
+    border-color: var(--color-white);
+    color: var(--color-dark);
+}
+
+.btn--block {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+/* ---------- hlavička a navigace ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-dark);
+    box-shadow: var(--shadow);
+}
+
+.site-header .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--header-height);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+}
+
+.logo svg {
+    width: 2rem;
+    height: 2rem;
+}
+
+.logo span {
+    color: var(--color-red);
+}
+
+/* hamburger bez JavaScriptu: skrytý checkbox + label */
+.menu-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.menu-button {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius);
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--color-white);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.menu-button svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.menu-toggle:focus-visible + .menu-button {
+    outline: 2px solid var(--color-white);
+}
+
+.main-nav {
+    display: none;
+    width: 100%;
+}
+
+.menu-toggle:checked ~ .main-nav {
+    display: block;
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 1rem;
+}
+
+.main-nav a {
+    display: block;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.main-nav a:hover,
+.main-nav a:focus,
+.main-nav a[aria-current="page"] {
+    color: var(--color-white);
+}
+
+.main-nav a[aria-current="page"] {
+    box-shadow: inset 3px 0 0 var(--color-red);
+    padding-left: 0.75rem;
+}
+
+/* ---------- hero (úvodní stránka) ---------- */
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: calc(100vh - var(--header-height));
+    padding: 4rem 0;
+    color: var(--color-white);
+    /* fotka haly: images/hala.jpg; když chybí, zůstane gradient */
+    background-color: var(--color-dark);
+    background-image:
+        linear-gradient(120deg, rgba(14, 26, 43, 0.92) 30%, rgba(200, 16, 46, 0.55)),
+        url(../images/hala.jpg);
+    background-size: cover;
+    background-position: center;
+}
+
+.hero__label {
+    display: inline-block;
+    margin: 0 0 1rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    background-color: var(--color-red);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.hero h1 {
+    margin: 0 0 1rem;
+    color: var(--color-white);
+    font-size: 2.6rem;
+}
+
+.hero p {
+    max-width: 36rem;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* ---------- záhlaví podstránek ---------- */
+.page-header {
+    padding: 2.5rem 0;
+    background: linear-gradient(120deg, var(--color-dark) 40%, var(--color-dark-2));
+    color: var(--color-white);
+}
+
+.page-header h1 {
+    margin: 0.5rem 0;
+    font-size: 2rem;
+    color: var(--color-white);
+}
+
+.page-header p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+}
+
+.breadcrumb li + li::before {
+    content: "›";
+    margin: 0 0.5rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.breadcrumb a {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- štítky (typ akce, stav) ---------- */
+.tag {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 2rem;
+    background-color: var(--color-ice);
+    color: var(--color-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.tag--red { background-color: var(--color-red); color: var(--color-white); }
+.tag--ok { background-color: #DDF2E6; color: var(--color-ok); }
+.tag--warn { background-color: #FCEBD2; color: var(--color-warn); }
+.tag--bad { background-color: #F9DEDC; color: var(--color-bad); }
+
+/* ---------- filtr typů akcí ---------- */
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+}
+
+.filter a {
+    display: block;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 2rem;
+    background-color: var(--color-white);
+    color: var(--color-dark);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.filter a:hover,
+.filter a:focus,
+.filter a[aria-current="true"] {
+    border-color: var(--color-dark);
+    background-color: var(--color-dark);
+    color: var(--color-white);
+}
+
+/* ---------- karty událostí ---------- */
+.event-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.event-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background-color: var(--color-white);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease-in-out;
+}
+
+.event-card:hover {
+    transform: translateY(-0.25rem);
+}
+
+.event-card__date {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    background-color: var(--color-dark);
+    color: var(--color-white);
+}
+
+.event-card__day {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.event-card__month {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.event-card--hokej .event-card__date { background-color: var(--color-red); }
+
+.event-card__body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 1.25rem;
+}
+
+.event-card__body h3 {
+    margin-top: 0.75rem;
+}
+
+.event-card__meta {
+    margin: 0 0 1rem;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+.event-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line);
+}
+
+.price {
+    margin: 0;
+    white-space: nowrap;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--color-dark);
+}
+
+.event-card__footer .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* ---------- výhody / služby ---------- */
+.features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.feature {
+    padding: 1.5rem;
+    border-top: 4px solid var(--color-red);
+    border-radius: var(--radius);
+    background-color: var(--color-ice);
+}
+
+.feature svg {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-red);
+}
+
+.feature p {
+    margin: 0;
+    color: var(--color-muted);
+}
+
+/* ---------- o aréně: čísla ---------- */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 2rem 0 0;
+}
+
+.stats div {
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    text-align: center;
+}
+
+.stats dt {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.75);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.stats dd {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 2rem;
+}
+
+/* ---------- rozložení s postranním panelem ---------- */
+.layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.panel {
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    background-color: var(--color-white);
+    box-shadow: var(--shadow);
+}
+
+.panel + .panel {
+    margin-top: 2rem;
+}
+
+/* ---------- detail události ---------- */
+.info-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 0;
+}
+
+.info-list div {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.info-list dt {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.info-list dd {
+    margin: 0;
+    font-weight: 700;
+}
+
+/* plánek hlediště */
+.rink {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+        "a1 a2 a3"
+        "b1 ice b2"
+        "c1 c2 c3";
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+}
+
+.rink__ice {
+    grid-area: ice;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 6rem;
+    border: 3px solid var(--color-white);
+    border-radius: 2.5rem;
+    background-color: #D9EEF7;
+    box-shadow: 0 0 0 2px var(--color-line);
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.sector {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 4rem;
+    padding: 0.5rem;
+    border-radius: var(--radius);
+    color: var(--color-white);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.sector strong {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+}
+
+.sector--free { background-color: var(--color-ok); }
+.sector--few { background-color: var(--color-warn); }
+.sector--full { background-color: var(--color-muted); }
+.sector--closed {
+    background: repeating-linear-gradient(45deg, var(--color-bad), var(--color-bad) 0.5rem, #8E1F18 0.5rem, #8E1F18 1rem);
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.85rem;
+}
+
+.legend li::before {
+    content: "";
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.4rem;
+    border-radius: 0.2rem;
+    vertical-align: middle;
+}
+
+.legend .free::before { background-color: var(--color-ok); }
+.legend .few::before { background-color: var(--color-warn); }
+.legend .full::before { background-color: var(--color-muted); }
+.legend .closed::before { background-color: var(--color-bad); }
+
+/* ---------- tabulky ---------- */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+caption {
+    padding-bottom: 0.75rem;
+    text-align: left;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+th, td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+    text-align: left;
+    white-space: nowrap;
+}
+
+thead th {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    font-weight: 500;
+}
+
+tbody tr:hover {
+    background-color: var(--color-ice);
+}
+
+.num {
+    text-align: right;
+}
+
+.negative {
+    color: var(--color-bad);
+}
+
+tfoot th, tfoot td {
+    border-bottom: none;
+    font-weight: 700;
+}
+
+/* ---------- formulář nákupu ---------- */
+.steps {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    counter-reset: step;
+}
+
+.steps li {
+    flex: 1;
+    padding: 0.5rem;
+    border-bottom: 4px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    text-align: center;
+    counter-increment: step;
+}
+
+.steps li::before {
+    content: counter(step);
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+}
+
+.steps li.is-done {
+    border-color: var(--color-red);
+    color: var(--color-dark);
+}
+
+fieldset {
+    margin: 0 0 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background-color: var(--color-white);
+}
+
+legend {
+    padding: 0 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    color: var(--color-dark);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background-color: var(--color-white);
+    font: inherit;
+    color: inherit;
+}
+
+.field input:focus,
+.field select:focus {
+    outline: 2px solid var(--color-red);
+    outline-offset: 1px;
+    border-color: transparent;
+}
+
+.field small {
+    color: var(--color-muted);
+}
+
+.choice-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.choice:hover {
+    border-color: var(--color-dark);
+}
+
+.choice input {
+    accent-color: var(--color-red);
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.checkbox input {
+    accent-color: var(--color-red);
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.summary h2 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+}
+
+.summary dl {
+    margin: 0 0 1.5rem;
+}
+
+.summary dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.summary dt {
+    color: var(--color-muted);
+}
+
+.summary dd {
+    margin: 0;
+    font-weight: 700;
+    text-align: right;
+}
+
+.summary .total {
+    border-bottom: none;
+    font-size: 1.2rem;
+}
+
+.summary .total dd {
+    color: var(--color-red);
+}
+
+.note {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+}
+
+/* ---------- můj účet ---------- */
+.account-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.account-nav a {
+    display: block;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    color: var(--color-dark);
+    text-decoration: none;
+}
+
+.account-nav a:hover,
+.account-nav a:focus {
+    background-color: var(--color-ice);
+}
+
+.account-nav a[aria-current="true"] {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background-color: var(--color-red);
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+}
+
+.profile p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+.profile strong {
+    display: block;
+    color: var(--color-dark);
+    font-size: 1.1rem;
+}
+
+/* časová osa stavů objednávky */
+.timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.timeline li {
+    position: relative;
+    padding: 0 0 1.25rem 1.75rem;
+    border-left: 2px solid var(--color-line);
+    margin-left: 0.4rem;
+}
+
+.timeline li:last-child {
+    border-left-color: transparent;
+    padding-bottom: 0;
+}
+
+.timeline li::before {
+    content: "";
+    position: absolute;
+    top: 0.3rem;
+    left: -0.45rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background-color: var(--color-ok);
+}
+
+.timeline li.is-current::before {
+    background-color: var(--color-red);
+    box-shadow: 0 0 0 4px rgba(200, 16, 46, 0.2);
+}
+
+.timeline time {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+}
+
+.ticket-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ticket {
+    padding: 1rem 1.25rem;
+    border: 2px dashed var(--color-line);
+    border-left: 6px solid var(--color-red);
+    border-radius: var(--radius);
+}
+
+.ticket p {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+}
+
+.ticket code {
+    font-size: 0.95rem;
+    color: var(--color-dark);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+/* ---------- patička ---------- */
+.site-footer {
+    padding: 3rem 0 1.5rem;
+    background-color: var(--color-dark);
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.95rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.site-footer h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.1rem;
+    color: var(--color-white);
+}
+
+.site-footer address {
+    font-style: normal;
+}
+
+.site-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.site-footer a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+    color: var(--color-white);
+    text-decoration: underline;
+}
+
+.copyright {
+    margin: 2rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* =========================================================
+   Breakpoint 1: tablet (od 600 px)
+   ========================================================= */
+@media screen and (min-width: 600px) {
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+
+    .event-list,
+    .features,
+    .ticket-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .info-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid .field--wide {
+        grid-column: 1 / -1;
+    }
+
+    .choice-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps li {
+        font-size: 0.9rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sector {
+        font-size: 0.9rem;
+    }
+}
+
+/* =========================================================
+   Breakpoint 2: notebook (od 900 px) – plné menu, dva sloupce
+   ========================================================= */
+@media screen and (min-width: 900px) {
+    .menu-button {
+        display: none;
+    }
+
+    .main-nav,
+    .menu-toggle:checked ~ .main-nav {
+        display: block;
+        width: auto;
+    }
+
+    .main-nav ul {
+        display: flex;
+        gap: 2rem;
+        padding: 0;
+    }
+
+    .main-nav a {
+        padding: 0;
+        border-bottom: none;
+        line-height: var(--header-height);
+    }
+
+    .main-nav a[aria-current="page"] {
+        padding-left: 0;
+        box-shadow: inset 0 -3px 0 var(--color-red);
+    }
+
+    h2 {
+        font-size: 2.2rem;
+    }
+
+    .hero h1 {
+        font-size: 4.5rem;
+    }
+
+    .page-header h1 {
+        font-size: 2.6rem;
+    }
+
+    .section {
+        padding: 4.5rem 0;
+    }
+
+    .event-list,
+    .features {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .layout {
+        grid-template-columns: 2fr 1fr;
+        align-items: start;
+    }
+
+    .layout--account {
+        grid-template-columns: 16rem 1fr;
+    }
+
+    .layout aside {
+        position: sticky;
+        top: calc(var(--header-height) + 1rem);
+    }
+
+    .account-nav ul {
+        flex-direction: column;
+    }
+
+    .footer-grid {
+        grid-template-columns: 2fr 1fr 1fr;
+    }
+
+    .rink {
+        gap: 0.75rem;
+    }
+
+    .rink__ice {
+        min-height: 8rem;
+    }
+}
+
+/* =========================================================
+   Breakpoint 3: velký monitor (od 1200 px)
+   ========================================================= */
+@media screen and (min-width: 1200px) {
+    html {
+        font-size: 1.0625rem;
+    }
+
+    .hero h1 {
+        font-size: 5.5rem;
+    }
+
+    .event-list {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .info-list {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ---------- pomocné třídy ---------- */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.spaced {
+    margin-top: 1.5rem;
+}
+
+/* umístění sektorů v plánku hlediště */
+.sector--a1 { grid-area: a1; }
+.sector--a2 { grid-area: a2; }
+.sector--a3 { grid-area: a3; }
+.sector--b1 { grid-area: b1; }
+.sector--b2 { grid-area: b2; }
+.sector--c1 { grid-area: c1; }
+.sector--c2 { grid-area: c2; }
+.sector--c3 { grid-area: c3; }

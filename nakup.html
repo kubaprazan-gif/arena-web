@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Objednávka vstupenek a rezervace parkování v aréně Pardubice.">
+    <title>Nákup vstupenek | Aréna Pardubice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <a class="logo" href="index.html">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path fill="#C8102E" d="M16 2 3 8v8c0 7.2 5.6 12.8 13 14 7.4-1.2 13-6.8 13-14V8z"/>
+                <path fill="#FFFFFF" d="M10 11h7a5 5 0 0 1 0 10h-3v4h-4zm4 3v4h3a2 2 0 0 0 0-4z"/>
+            </svg>
+            Aréna <span>Pardubice</span>
+        </a>
+
+        <input class="menu-toggle" type="checkbox" id="menu-toggle">
+        <label class="menu-button" for="menu-toggle">
+            <svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M16 132h416c8.8 0 16-7.2 16-16V76c0-8.8-7.2-16-16-16H16C7.2 60 0 67.2 0 76v40c0 8.8 7.2 16 16 16zm0 160h416c8.8 0 16-7.2 16-16v-40c0-8.8-7.2-16-16-16H16c-8.8 0-16 7.2-16 16v40c0 8.8 7.2 16 16 16zm0 160h416c8.8 0 16-7.2 16-16v-40c0-8.8-7.2-16-16-16H16c-8.8 0-16 7.2-16 16v40c0 8.8 7.2 16 16 16z"/></svg>
+            <span class="visually-hidden">Menu</span>
+        </label>
+
+        <nav class="main-nav" aria-label="Hlavní navigace">
+            <ul>
+                <li><a href="index.html">Program</a></li>
+                <li><a href="udalost.html">Hokej</a></li>
+                <li><a href="nakup.html" aria-current="page">Vstupenky</a></li>
+                <li><a href="ucet.html">Můj účet</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="page-header" aria-labelledby="nakup-title">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Drobečková navigace">
+                <ol>
+                    <li><a href="index.html">Program</a></li>
+                    <li><a href="udalost.html">Pardubice – Sparta</a></li>
+                    <li aria-current="page">Nákup</li>
+                </ol>
+            </nav>
+            <h1 id="nakup-title">Nákup vstupenek</h1>
+            <p>Vyplň objednávku, zaplať online a vstupenky ti pošleme e-mailem.</p>
+        </div>
+    </section>
+
+    <div class="section">
+        <div class="container">
+            <ol class="steps" aria-label="Kroky objednávky">
+                <li class="is-done">Vstupenky</li>
+                <li class="is-done">Parkování</li>
+                <li>Údaje</li>
+                <li>Platba</li>
+            </ol>
+
+            <form class="layout" action="ucet.html" method="get">
+                <div>
+                    <fieldset id="vstupenky">
+                        <legend>Vstupenky</legend>
+                        <div class="form-grid">
+                            <div class="field field--wide">
+                                <label for="udalost">Akce</label>
+                                <select id="udalost" name="udalost" required>
+                                    <option value="1" selected>12. 12. – HC Dynamo Pardubice – HC Sparta Praha</option>
+                                    <option value="2">14. 12. – Lední revue: Zimní pohádka</option>
+                                    <option value="3">19. 12. – HC Dynamo Pardubice – HC Kometa Brno</option>
+                                    <option value="4">22. 12. – Vánoční koncert pod ledem</option>
+                                    <option value="5">9. 1. – Bídníci</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="sektor">Sektor</label>
+                                <select id="sektor" name="sektor" required>
+                                    <option value="A1" selected>A1 – dlouhá strana</option>
+                                    <option value="A2">A2 – dlouhá strana</option>
+                                    <option value="A3">A3 – dlouhá strana</option>
+                                    <option value="C1">C1 – dlouhá strana, hosté</option>
+                                    <option value="C2">C2 – dlouhá strana, hosté</option>
+                                    <option value="C3">C3 – dlouhá strana, hosté</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="pocet">Počet vstupenek</label>
+                                <input id="pocet" name="pocet" type="number" min="1" max="10" value="2" required>
+                                <small>Nejvýše 10 vstupenek na objednávku.</small>
+                            </div>
+                            <div class="field">
+                                <label for="rada">Řada</label>
+                                <input id="rada" name="rada" type="number" min="1" max="20" value="5">
+                            </div>
+                            <div class="field">
+                                <label for="misto">Od sedadla číslo</label>
+                                <input id="misto" name="misto" type="number" min="1" max="30" value="12">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset id="parkovani">
+                        <legend>Parkování</legend>
+                        <label class="checkbox"><input type="checkbox" name="parkovani" value="ano" checked> Chci rezervovat parkovací místo</label>
+                        <div class="form-grid">
+                            <div class="field field--wide">
+                                <label for="zona">Zóna</label>
+                                <select id="zona" name="zona">
+                                    <option value="A" selected>Zóna A – u hlavního vchodu (150 Kč)</option>
+                                    <option value="B">Zóna B – Sukova třída (100 Kč)</option>
+                                    <option value="E">Zóna E – nabíjení elektromobilů (200 Kč)</option>
+                                    <option value="Z">Zóna Z – místa pro osoby se ZTP (zdarma)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="park-od">Od</label>
+                                <input id="park-od" name="park-od" type="datetime-local" value="2026-12-12T15:30">
+                            </div>
+                            <div class="field">
+                                <label for="park-do">Do</label>
+                                <input id="park-do" name="park-do" type="datetime-local" value="2026-12-12T20:30">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset id="udaje">
+                        <legend>Kontaktní údaje</legend>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="jmeno">Jméno</label>
+                                <input id="jmeno" name="jmeno" type="text" autocomplete="given-name" required>
+                            </div>
+                            <div class="field">
+                                <label for="prijmeni">Příjmení</label>
+                                <input id="prijmeni" name="prijmeni" type="text" autocomplete="family-name" required>
+                            </div>
+                            <div class="field">
+                                <label for="email">E-mail</label>
+                                <input id="email" name="email" type="email" autocomplete="email" required>
+                                <small>Sem pošleme vstupenky.</small>
+                            </div>
+                            <div class="field">
+                                <label for="telefon">Telefon <span class="note">(nepovinné)</span></label>
+                                <input id="telefon" name="telefon" type="tel" autocomplete="tel">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset id="platba">
+                        <legend>Způsob platby</legend>
+                        <ul class="choice-list">
+                            <li><label class="choice"><input type="radio" name="platba" value="karta" checked required> Platební karta</label></li>
+                            <li><label class="choice"><input type="radio" name="platba" value="apple-pay"> Apple Pay</label></li>
+                            <li><label class="choice"><input type="radio" name="platba" value="google-pay"> Google Pay</label></li>
+                            <li><label class="choice"><input type="radio" name="platba" value="prevod"> Bankovní převod</label></li>
+                        </ul>
+                    </fieldset>
+
+                    <label class="checkbox"><input type="checkbox" name="souhlas" required> Souhlasím s obchodními podmínkami</label>
+                </div>
+
+                <aside>
+                    <section class="panel summary" aria-labelledby="souhrn-title">
+                        <h2 id="souhrn-title">Souhrn objednávky</h2>
+                        <p><strong>HC Dynamo Pardubice – HC Sparta Praha</strong><br><time datetime="2026-12-12T17:00">12. 12. 2026, 17:00</time></p>
+                        <dl>
+                            <div><dt>2× vstupenka, sektor A1</dt><dd>980 Kč</dd></div>
+                            <div><dt>Parkování, zóna A</dt><dd>150 Kč</dd></div>
+                            <div class="total"><dt>Celkem</dt><dd>1 130 Kč</dd></div>
+                        </dl>
+                        <button class="btn btn--block" type="submit">Zaplatit</button>
+                        <p class="note">Platbu zpracuje zabezpečená platební brána. Objednávku najdeš v sekci Můj účet.</p>
+                    </section>
+                </aside>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <section>
+                <h2>Aréna Pardubice</h2>
+                <address>
+                    Sukova třída 1735<br>
+                    530 02 Pardubice<br>
+                    <a href="mailto:info@arena-pardubice.cz">info@arena-pardubice.cz</a><br>
+                    <a href="tel:+420466000000">+420 466 000 000</a>
+                </address>
+            </section>
+            <nav aria-label="Odkazy v patičce">
+                <h2>Návštěva</h2>
+                <ul>
+                    <li><a href="index.html#program">Program akcí</a></li>
+                    <li><a href="nakup.html">Nákup vstupenek</a></li>
+                    <li><a href="nakup.html#parkovani">Parkování</a></li>
+                    <li><a href="ucet.html">Moje objednávky</a></li>
+                </ul>
+            </nav>
+            <section>
+                <h2>Informace</h2>
+                <ul>
+                    <li><a href="index.html#o-arene">O aréně</a></li>
+                    <li><a href="#">Obchodní podmínky</a></li>
+                    <li><a href="#">Ochrana osobních údajů</a></li>
+                </ul>
+            </section>
+        </div>
+        <p class="copyright">© 2026 Aréna Pardubice · semestrální práce KIT/BWWW · Jakub Pražan</p>
+    </div>
+</footer>
+</body>
+</html>
