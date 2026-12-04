@@ -27,3 +27,4 @@ rezervace parkování a platby).
 - fonty Oswald a Roboto z Google Fonts
 - animace `@keyframes` (šipka v úvodu) s ohledem na `prefers-reduced-motion`
 - fotka arény jako `figure` + `figcaption`, `img` se `srcset` (menší verze pro mobil) a popisným `alt`
+- fotka arény: vizualizace z webu HC Dynamo Pardubice (https://hcdynamo.esports.cz)
