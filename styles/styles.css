@@ -75,6 +75,11 @@ img {
     height: auto;
 }
 
+/* odkaz na kotvu (#program) neschová nadpis pod lepící hlavičku */
+[id] {
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
 .container {
     max-width: 1140px;
     margin: 0 auto;
@@ -247,7 +252,7 @@ img {
     /* fotka haly: images/hala.jpg; když chybí, zůstane gradient */
     background-color: var(--color-dark);
     background-image:
-        linear-gradient(120deg, rgba(14, 26, 43, 0.92) 30%, rgba(200, 16, 46, 0.55)),
+        linear-gradient(120deg, rgba(14, 26, 43, 0.9) 25%, rgba(14, 26, 43, 0.35)),
         url(../images/hala.jpg);
     background-size: cover;
     background-position: center;
@@ -275,6 +280,49 @@ img {
     max-width: 36rem;
     font-size: 1.1rem;
     color: rgba(255, 255, 255, 0.85);
+}
+
+/* šipka dolů s animací (blikání) */
+.hero__arrow {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    width: 3rem;
+    height: 3rem;
+    margin-left: -1.5rem;
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.8);
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.hero__arrow svg {
+    width: 100%;
+    height: 100%;
+}
+
+.hero__arrow:hover,
+.hero__arrow:focus {
+    color: var(--color-white);
+    outline: 0.2rem solid rgba(255, 255, 255, 0.3);
+    outline-offset: 0.3rem;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translateY(0.5rem);
+        opacity: 1;
+    }
+}
+
+/* uživatel si v systému vypnul animace → respektujeme to (přístupnost) */
+@media (prefers-reduced-motion: reduce) {
+    .hero__arrow {
+        animation: none;
+    }
 }
 
 .hero__actions {
@@ -1030,6 +1078,33 @@ legend {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     font-size: 0.85rem;
     text-align: center;
+}
+
+/* fotka arény v sekci O aréně */
+.arena-photo {
+    margin: 0 0 2rem;
+}
+
+.arena-photo img {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.arena-photo figcaption {
+    margin-top: 0.5rem;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+}
+
+/* na mobilu stačí menší fotka v pozadí hero */
+@media screen and (max-width: 599px) {
+    .hero {
+        background-image:
+            linear-gradient(120deg, rgba(14, 26, 43, 0.9) 25%, rgba(14, 26, 43, 0.35)),
+            url(../images/hala_small.jpg);
+    }
 }
 
 /* =========================================================

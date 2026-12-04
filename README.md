@@ -25,3 +25,5 @@ rezervace parkování a platby).
 - rozvržení pomocí CSS Grid a Flexbox, plánek hlediště přes `grid-template-areas`
 - hamburger menu na mobilu bez JavaScriptu (skrytý checkbox + `label`)
 - fonty Oswald a Roboto z Google Fonts
+- animace `@keyframes` (šipka v úvodu) s ohledem na `prefers-reduced-motion`
+- fotka arény jako `figure` + `figcaption`, `img` se `srcset` (menší verze pro mobil) a popisným `alt`
