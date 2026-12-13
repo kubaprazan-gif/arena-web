@@ -1282,3 +1282,173 @@ legend {
 .sector--c1 { grid-area: c1; }
 .sector--c2 { grid-area: c2; }
 .sector--c3 { grid-area: c3; }
+
+/* =========================================================
+   Výběr sedadla (udalost.html) – bez JavaScriptu
+   1) sektor je odkaz na #sedadla-xx
+   2) :target zobrazí mapu sedadel daného sektoru
+   3) sedadlo = radio input, :checked ho zvýrazní
+   ========================================================= */
+a.sector {
+    text-decoration: none;
+    transition: transform 0.2s ease-in-out;
+}
+
+a.sector:hover,
+a.sector:focus {
+    transform: scale(1.04);
+    outline: 3px solid var(--color-dark);
+    outline-offset: 2px;
+}
+
+.seat-hint {
+    margin: 1rem 0 0;
+    color: var(--color-muted);
+    font-weight: 700;
+}
+
+.seat-picker {
+    display: none;
+    margin-top: 1.5rem;
+}
+
+.seat-picker:target {
+    display: block;
+}
+
+.panel:has(.seat-picker:target) .seat-hint {
+    display: none;
+}
+
+/* zvýraznění sektoru, jehož mapa je otevřená */
+.rink:has(~ #sedadla-a1:target) .sector--a1,
+.rink:has(~ #sedadla-a2:target) .sector--a2,
+.rink:has(~ #sedadla-a3:target) .sector--a3,
+.rink:has(~ #sedadla-c1:target) .sector--c1,
+.rink:has(~ #sedadla-c2:target) .sector--c2,
+.rink:has(~ #sedadla-c3:target) .sector--c3 {
+    outline: 3px solid var(--color-dark);
+    outline-offset: 2px;
+}
+
+.seat-picker fieldset {
+    min-width: 0;
+    padding: 0.75rem;
+}
+
+/* položky gridu se smí zúžit pod šířku svého obsahu (jinak přetečou na mobilu) */
+.layout > * {
+    min-width: 0;
+}
+
+.seat-picker__stage {
+    margin: 0 0 1rem;
+    padding: 0.25rem;
+    border-radius: var(--radius);
+    background-color: #D9EEF7;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.seat-map {
+    display: grid;
+    grid-template-columns: auto repeat(10, minmax(1.15rem, 1fr));
+    gap: 0.25rem;
+    max-width: 28rem;
+    margin: 0 auto;
+    align-items: center;
+}
+
+.seat-map__row {
+    padding-right: 0.25rem;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.seat-map__word {
+    display: none;
+}
+
+.seat {
+    position: relative;
+    display: block;
+}
+
+.seat input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.seat span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    border-radius: 0.35rem 0.35rem 0.15rem 0.15rem;
+    background-color: var(--color-ok);
+    color: var(--color-white);
+    font-size: 0.65rem;
+    font-weight: 700;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.seat input:hover + span {
+    background-color: #2A9A63;
+}
+
+.seat input:focus-visible + span {
+    outline: 2px solid var(--color-dark);
+    outline-offset: 2px;
+}
+
+.seat input:checked + span {
+    background-color: var(--color-red);
+    box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.3);
+}
+
+.seat input:disabled {
+    cursor: not-allowed;
+}
+
+.seat input:disabled + span {
+    background-color: var(--color-line);
+    color: var(--color-muted);
+}
+
+.legend .taken::before { background-color: var(--color-line); }
+.legend .chosen::before { background-color: var(--color-red); }
+
+.seat-picker .legend {
+    margin-top: 0.75rem;
+}
+
+.seat-picker .btn {
+    margin-top: 1rem;
+}
+
+@media screen and (min-width: 600px) {
+    .seat-picker fieldset {
+        padding: 1.25rem;
+    }
+
+    .seat-map {
+        gap: 0.4rem;
+    }
+
+    .seat-map__word {
+        display: inline;
+    }
+
+    .seat span {
+        font-size: 0.8rem;
+    }
+}
