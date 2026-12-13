@@ -1287,7 +1287,7 @@ legend {
    Výběr sedadla (udalost.html) – bez JavaScriptu
    1) sektor je odkaz na #sedadla-xx
    2) :target zobrazí mapu sedadel daného sektoru
-   3) sedadlo = radio input, :checked ho zvýrazní
+   3) sedadlo = checkbox (jde jich vybrat víc), :checked ho zvýrazní
    ========================================================= */
 a.sector {
     text-decoration: none;
