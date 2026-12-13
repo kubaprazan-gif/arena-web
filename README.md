@@ -28,4 +28,4 @@ rezervace parkování a platby).
 - animace `@keyframes` (šipka v úvodu) s ohledem na `prefers-reduced-motion`
 - fotka arény jako `figure` + `figcaption`, `img` se `srcset` (menší verze pro mobil) a popisným `alt`
 - fotka arény: vizualizace z webu HC Dynamo Pardubice (https://hcdynamo.esports.cz)
-- výběr sedadla bez JavaScriptu: sektor na plánku je odkaz na `#sedadla-xx`, mapu sektoru zobrazí `:target`, sedadla jsou `input type="checkbox"` (jde vybrat víc míst) zvýrazněná přes `:checked`, obsazená mají `disabled`
+- výběr sedadla bez JavaScriptu: sektor na plánku je odkaz na `#sedadla-xx`, mapu sektoru zobrazí `:target`, sedadla jsou `input type="checkbox"` (jde vybrat víc míst) a `label` za nimi, zvýrazněná přes `:checked`, obsazená mají `disabled`; limit 10 míst přes `:has()` s řetězcem `:checked ~ :checked …`
